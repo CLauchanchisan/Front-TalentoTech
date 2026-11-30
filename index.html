@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Mi Proyecto Web - Pre-Entrega</title>
+    <title>La Vieja Florería - Proyecto Final</title>
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -17,10 +17,12 @@
 
     <header>
         <h1>La vieja Floreria</h1>
-        <nav>
+        <nav aria-label="Navegación principal">
             <ul>
                 <li><a href="#inicio">Inicio</a></li>
+                <li><a href="#clima">Clima y Fechas</a></li>
                 <li><a href="#productos">Productos</a></li>
+                <li><a href="#dedicatorias">Dedicatorias</a></li>
                 <li><a href="#resenas">Reseñas</a></li>
                 <li><a href="#contacto">Contacto</a></li>
             </ul>
@@ -33,27 +35,53 @@
             <p>Descubre nuestros productos y servicios destacados.</p>
         </section>
 
+        <!-- Sección conectada a Open-Meteo (clima) y ArgentinaDatos (feriados/fechas especiales) -->
+        <section id="clima" class="seccion-clima" aria-live="polite">
+            <h2>El clima hoy en Buenos Aires</h2>
+            <div class="tarjeta-clima" id="contenedor-clima">
+                <p id="dato-clima" class="dato-clima">Consultando temperatura...</p>
+                <p id="mensaje-clima" class="mensaje-clima">Buscando recomendaciones para tus flores...</p>
+                <button type="button" id="btn-actualizar-clima" class="btn-clima">Actualizar clima</button>
+            </div>
+
+            <div class="bloque-feriados">
+                <h3>Próximas fechas especiales y feriados en Argentina</h3>
+                <p id="estado-feriados" class="estado-cuidados">Cargando fechas...</p>
+                <div id="lista-feriados" class="grilla-cuidados"></div>
+            </div>
+        </section>
+
         <section id="productos" class="seccion-productos">
             <h2>Nuestros Productos</h2>
             <div class="contenedor-cards">
                 <article class="card">
                     <img src="https://images.unsplash.com/photo-1561181286-d3fee7d55364?w=500&auto=format&fit=crop"
-                        alt="Ramo Primavera">
+                        alt="Ramo Primavera" loading="lazy">
                     <h3>Ramo Primavera</h3>
                     <p>Selección de flores frescas de estación combinadas con verdes decorativos.</p>
                 </article>
                 <article class="card">
                     <img src="https://images.unsplash.com/photo-1582794543139-8ac9cb0f7b11?w=500&auto=format&fit=crop"
-                        alt="Rosas Clásicas">
+                        alt="Rosas Clásicas" loading="lazy">
                     <h3>Rosas Clásicas</h3>
                     <p>Elegante arreglo de rosas en tonos cálidos, ideal para regalar en ocasiones especiales.</p>
                 </article>
                 <article class="card">
-                    <img src="https://media.wallmantra.com/product/other/wallmantra-exotic-pink-artificial-rose-bunch-set-of-2-7A32-large.webp"
-                        alt="Flores Silvestres">
+                    <img src="https://images.unsplash.com/photo-1526047932273-341f2a7631f9?w=500&auto=format&fit=crop"
+                        alt="Flores Silvestres" loading="lazy">
                     <h3>Flores Silvestres</h3>
                     <p>Un diseño rústico y delicado que llena de color y aroma cualquier rincón.</p>
                 </article>
+            </div>
+        </section>
+
+        <!-- Sección conectada a DummyJSON (/quotes) + MyMemory en español -->
+        <section id="dedicatorias" class="seccion-dedicatorias" aria-live="polite">
+            <h2>Frases para acompañar tu regalo</h2>
+            <p id="estado-cuidados" class="estado-cuidados">Cargando ideas para dedicatorias...</p>
+            <div id="lista-cuidados" class="grilla-cuidados"></div>
+            <div class="acciones-cuidados">
+                <button type="button" id="btn-actualizar-consejos" class="btn-secundario">Nuevas frases</button>
             </div>
         </section>
 
@@ -79,7 +107,7 @@
             <h2>Video Presentación</h2>
             <div class="contenedor-video">
                 <iframe width="560" height="315" src="https://www.youtube.com/embed/9ycyvOSktbk"
-                    title="El mercado de flores de Buenos Aires" frameborder="0"
+                    title="El mercado de flores de Buenos Aires"
                     allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
                     referrerpolicy="strict-origin-when-cross-origin" allowfullscreen>
                 </iframe>
@@ -108,9 +136,10 @@
     </main>
 
     <footer>
-        <p>&copy; 2026 - Mi Proyecto Web. Todos los derechos reservados.</p>
+        <p>&copy; 2026 - La vieja Floreria. Todos los derechos reservados.</p>
     </footer>
 
+    <script src="app.js"></script>
 </body>
 
 </html>
